@@ -16,11 +16,11 @@ sys.path.insert(0, str(ROOT / "assets"))
 import brand7
 import sitebar
 
-BASE = "https://afritech-advisory.github.io/afritech-matchiq/"
+BASE = "https://afritechsports.github.io/matchiq/"
 HOME = "https://afritechsports.github.io/"
 PAGES = ["index.html", "3d/index.html"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "matches").glob("*/index.html"))
-TD = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
-CV = "https://afritech-advisory.github.io/afritech-sports-cv-desk/"
+TD = "https://afritechsports.github.io/tournament-desk/"
+CV = "https://afritechsports.github.io/cv-desk/"
 # Desk links on a translated page go to that desk's copy in the same language (the CV Desk has one address per language since 21 Dec 2026)
 DESK_LANG = {TD + "intercontinental-cup-2026/": TD + "{lang}/intercontinental-cup-2026/", TD: TD + "{lang}/",
              TD + "hnl-juniori/": TD + "hnl-juniori/{lang}/", BASE: BASE + "{lang}/", CV: CV + "{lang}.html"}
@@ -90,7 +90,7 @@ def translate(html, rel, lang, d, keep, missing):
                 el[a] = tr(el[a])
         if el.name == "meta" and (el.get("name") == "description" or el.get("property", "").startswith("og:t") or el.get("property") == "og:description"):
             el["content"] = tr(el["content"])
-        if el.name == "a" and el.get("href", "").startswith(HOME) and "lang=" not in el["href"]:
+        if el.name == "a" and el.get("href", "").startswith(HOME) and not el["href"].startswith((TD, CV, BASE)) and "lang=" not in el["href"]:  # the desks sit inside this address since 30 Dec 2026 and have their own language copies
             path = el["href"][len(HOME):]
             if path in ("", "technology/", "advisory/", "innovation/", "news/", "about/"):
                 el["href"] = HOME + path + lang + ".html"  # the home site's own address for each language

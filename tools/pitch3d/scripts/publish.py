@@ -80,7 +80,7 @@ def sources(m):
 
 
 def head(title, desc, rel):
-    base = "https://afritech-advisory.github.io/afritech-matchiq/"
+    base = "https://afritechsports.github.io/matchiq/"
     tpl = (SITE / "matches/2026-11-17-kenya-south-africa-afcon-q/index.html").read_text()
     style = re.search(r"<style>.*?</style>", tpl, re.S)[0].replace("</style>", CSS + "</style>")
     return f"""<!DOCTYPE html>
@@ -111,7 +111,7 @@ def new_page(m):
     page = head(title, desc, rel) + bar(2) + f"""
 <header>
   <div class="hin">
-    <img src="https://afritech-advisory.github.io/afritech-matchiq/assets/afritech-logo.jpg" alt="Afritech Sports Technology and Innovation Group Limited">
+    <img src="https://afritechsports.github.io/matchiq/assets/afritech-logo.jpg" alt="Afritech Sports Technology and Innovation Group Limited">
     <div>
       <div class="tag">{e(m['competition'])}</div>
       <h1>{e(m['title'])}</h1>
@@ -166,7 +166,7 @@ def index_page():
                 "Matches rebuilt on a 3D pitch by Afritech Sports MatchIQ: ball paths, threat and pressure for every passage.", rel) + bar(1) + f"""
 <header>
   <div class="hin">
-    <img src="https://afritech-advisory.github.io/afritech-matchiq/assets/afritech-logo.jpg" alt="Afritech Sports Technology and Innovation Group Limited">
+    <img src="https://afritechsports.github.io/matchiq/assets/afritech-logo.jpg" alt="Afritech Sports Technology and Innovation Group Limited">
     <div>
       <div class="tag">Afritech Sports · MatchIQ</div>
       <h1>3D pitch analyses</h1>
@@ -218,7 +218,7 @@ def feed():
         if text not in tr:
             raise SystemExit(f"Add a translation to i18n/strings.py and i18n/strings_hr.py for: {text}")
         return tr[text]
-    base = "https://afritech-advisory.github.io/afritech-matchiq/"
+    base = "https://afritechsports.github.io/matchiq/"
     items = [{"date": m["date"], "title": four(m["title"]), "competition": four(m["competition"]), "when": four(m["when"]),
               "tagging": m["tagging"], "url": {l: base + ("" if l == "en" else l + "/") + f"matches/{m['folder']}/" + ("" if m["page"] == "new" else "#3d") for l in LANGS}}
              for m in LIB]

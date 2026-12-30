@@ -2,7 +2,9 @@
 
 Public match library for Afritech Sports Technology and Innovation Group Limited.
 
-Website: https://afritech-advisory.github.io/afritech-matchiq/
+Website: https://afritechsports.github.io/matchiq/
+
+**Moved on 30 December 2026** (Andrew: "the desks should all be on and run from the main website"). Work here, on this repository. The old address, afritech-advisory.github.io/afritech-matchiq/, only forwards to this one; its pages are written by `tools/old_address.py`. Never delete it: old links are in posts, emails and PDFs, and the Tournament Desk installs `afritech_matchdata` from a fixed commit in its history.
 
 Each match lives in `matches/<date-teams-competition>/`. Every dashboard is a single file that works offline on a phone. Public dashboards use broadcast key frames; the full clip editions are kept in the private client repo.
 
