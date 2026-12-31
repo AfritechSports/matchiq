@@ -24,7 +24,7 @@ split_elo, variant "multielo_2eloodcac" (port of the library's production offenc
     multiplier capped at 3, and a home advantage that adapts each year.
 
 The CLI ``check-library`` runs the library itself and confirms both ports give the same ratings.
-The default is the brief's rule (DEFAULT_VARIANT); see README.md for why.
+The default is the brief's rule (DEFAULT_VARIANT); the private method notes say why.
 
 Method credit: C. Rennó-Costa, "Offensive-Defensive Elo Ratings for Tactical Analytics in
 International Football", arXiv:2612.25619 (2026); library github.com/cesarrennocosta/multielo-football

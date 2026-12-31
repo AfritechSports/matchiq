@@ -10,7 +10,7 @@ Method (internal names): offensive-defensive Elo after C. Rennó-Costa, "Offensi
 Ratings for Tactical Analytics in International Football", arXiv:2612.25619 (2026), whose library
 github.com/cesarrennocosta/multielo-football (MIT) we check against and port two variants of.
 Data: github.com/martj42/international_results (CC0), pinned in data/ratings/source.lock.json.
-Client wording: "attack rating" and "defence rating" only. See README.md in this folder.
+Client wording: "attack rating" and "defence rating" only. The method notes are in the private files.
 """
 from .hooks import match_preview, match_vs_expectation, opponent_adjusted, snapshot
 
