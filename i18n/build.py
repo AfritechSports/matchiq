@@ -224,6 +224,10 @@ def main():
     (ROOT / "i18n/missing.txt").write_text("\n".join(sorted(missing)))
     if missing:
         sys.exit(f"Missing translations: {len(missing)} (see i18n/missing.txt)")
+    # internal wording (Andrew, 31 Dec 2026): none of our own working words on a page a customer can open
+    import subprocess
+    if subprocess.run([sys.executable, str(ROOT / "tools/internal_wording_check.py"), str(ROOT)]).returncode:
+        sys.exit("Build stopped: internal wording on a page a customer can open.")
     print(f"built {made} translated pages, no missing text")
 
 
